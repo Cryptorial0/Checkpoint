@@ -17,6 +17,9 @@ static int run_gtk_webview(const char* title, const char* url, int width, int he
     g_set_prgname("checkpoint");
     g_set_application_name("Checkpoint");
 
+    // Avoid WebKit2GTK DMA-BUF / EGL crashes on Wayland tiling compositors and VMs
+    g_setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", 0);
+
     const char* appdir = g_getenv("APPDIR");
     if (appdir) {
         char exec_path[1024];
@@ -30,7 +33,6 @@ static int run_gtk_webview(const char* title, const char* url, int width, int he
         g_setenv("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS", "1", 1);
         g_setenv("WEBKIT_FORCE_SANDBOX", "0", 1);
         g_setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", 0);
-        g_setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", 0);
     }
 
     if (!gtk_init_check(NULL, NULL)) {

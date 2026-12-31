@@ -121,6 +121,17 @@ func main() {
 		writeJSON(w, DetectSystemTheme())
 	})
 
+	mux.HandleFunc("/theme.css", func(w http.ResponseWriter, r *http.Request) {
+		t := DetectSystemTheme()
+		w.Header().Set("Content-Type", "text/css; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
+		fmt.Fprintf(w, ":root {\n  --accent: %s;\n  --accent-strong: %s;\n  --accent-soft: %s;\n  --accent-glow: %s;\n  --on-accent: %s;\n}\n",
+			t.Accent, t.AccentStrong, t.AccentSoft, t.AccentGlow, t.OnAccent)
+		if t.Scheme == "light" {
+			fmt.Fprint(w, ":root {\n  --bg: #f4f6f8;\n  --surface: #ffffff;\n  --surface-2: #f8fafc;\n  --surface-hover: #eaeef2;\n  --surface-active: #d8dee4;\n  --border: #d0d7de;\n  --border-subtle: #e2e8f0;\n  --text: #24292f;\n  --text-strong: #111827;\n  --text-muted: #57606a;\n  color-scheme: light;\n}\n")
+		}
+	})
+
 	mux.HandleFunc("/api/disable-fast-startup", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -1083,6 +1094,7 @@ func securityMiddleware(next http.Handler) http.Handler {
 		}
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Cache-Control", "no-store, no-cache, must-revalidate")
 		next.ServeHTTP(w, r)
 	})
 }

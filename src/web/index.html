@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div class="container">
@@ -25,7 +26,7 @@
         <span class="badge badge-accent" id="app-version-badge">v1.2.4</span>
         <span class="badge" id="os-badge">Linux</span>
       </div>
-      <div style="display: flex; align-items: center; gap: 10px;">
+      <div class="header-actions">
         <button id="btn-update-available" class="btn-subtle hidden" style="font-size: 12px; border-color: var(--accent); color: var(--accent); font-weight: 600;" type="button">Update Available (<span id="update-badge-version">v1.2.4</span>)</button>
         <div class="mode-toggle-group" id="mode-switcher">
           <button id="btn-mode-backup" class="mode-btn active" type="button">Backup Saves</button>
