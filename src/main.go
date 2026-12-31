@@ -117,6 +117,10 @@ func main() {
 		writeJSON(w, status)
 	})
 
+	mux.HandleFunc("/api/theme", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, DetectSystemTheme())
+	})
+
 	mux.HandleFunc("/api/disable-fast-startup", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)

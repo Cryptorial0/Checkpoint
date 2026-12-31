@@ -75,11 +75,15 @@ async function loadSystemStatus() {
     if (badge) {
       if (currentPlatform === "linux") {
         badge.textContent = "Linux";
-        badge.style.backgroundColor = "#2ea043";
+        badge.style.backgroundColor = "var(--accent-soft)";
+        badge.style.color = "var(--accent)";
+        badge.style.borderColor = "var(--accent)";
         document.getElementById("target-launcher-container")?.classList.remove("hidden");
       } else {
         badge.textContent = "Windows";
-        badge.style.backgroundColor = "#1f6feb";
+        badge.style.backgroundColor = "var(--surface-hover)";
+        badge.style.color = "var(--accent)";
+        badge.style.borderColor = "var(--border)";
         document.getElementById("target-launcher-container")?.classList.add("hidden");
       }
     }
@@ -101,7 +105,7 @@ async function loadSystemStatus() {
       if (data.fast_startup_active) {
         tweakDiv.innerHTML = `
           <div style="font-weight: 600;">Fast Startup Tweak (Windows)</div>
-          <div style="font-size: 12px; color: #c9d1d9;">Windows Fast Startup is currently enabled. This hibernates the system and locks storage partitions during shutdown.</div>
+          <div style="font-size: 12px; color: var(--text);">Windows Fast Startup is currently enabled. This hibernates the system and locks storage partitions during shutdown.</div>
           <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
             <input type="checkbox" id="chk-stage-fastboot" checked>
             <label for="chk-stage-fastboot" style="font-size: 13px;">Stage tweak: Disable Fast Startup</label>
@@ -137,7 +141,7 @@ async function loadSystemStatus() {
           <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
             <div>
               <span style="font-weight: 600;">Fast Startup is Disabled.</span>
-              <span style="font-size: 12px; display: block; color: #8b949e;">Your system partitions will unmount cleanly and safely.</span>
+              <span style="font-size: 12px; display: block; color: var(--text-muted);">Your system partitions will unmount cleanly and safely.</span>
             </div>
             <button id="btn-re-enable-fastboot" class="btn-subtle" style="font-size: 12px;">Re-enable / Undo</button>
           </div>
@@ -980,7 +984,7 @@ async function repickGameMetadata(inputEl) {
   detectedGames[idx].name = newName;
   if (!newName || newName.length < 2) return;
 
-  inputEl.style.borderColor = "#58a6ff";
+  inputEl.style.borderColor = "var(--accent)";
 
   try {
     const res = await fetch("/api/resolve-game", {
@@ -1095,10 +1099,10 @@ function renderOnlineGames(onlineGames, targetContainerId, targetSectionId) {
       div.innerHTML = `
         <div class="game-info">
           <div class="game-title-row">
-            <span style="font-weight: 600; color: #f0f6fc; font-size: 14px;">${escapeHtml(g.name)}</span>
+            <span style="font-weight: 600; color: var(--text-strong); font-size: 14px;">${escapeHtml(g.name)}</span>
             <span class="anticheat-badge ${statusClass}">${escapeHtml(g.status)}${escapeHtml(anticheatsText)}</span>
           </div>
-          <div class="game-meta" style="font-size: 12px; color: #8b949e; margin-top: 4px;">
+          <div class="game-meta" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
             Cloud / Server Saves (No local saves needed) | ${sourceText}
           </div>
         </div>
@@ -1177,7 +1181,7 @@ document.getElementById("btn-backup").addEventListener("click", async () => {
         verifyCard.className = "alert alert-info";
         verifyCard.innerHTML = `
           <div style="font-weight: 600;">Backup Integrity Verified (0 Errors)</div>
-          <div style="font-size: 12px; color: #c9d1d9; margin-top: 3px;">
+          <div style="font-size: 12px; color: var(--text); margin-top: 3px;">
             Target Archive: <strong>${zipPath}</strong> (${sizeMB} MB)<br>
             All <strong>${v.entry_count} archive entries</strong> decompressed cleanly and passed CRC32 validation.
           </div>
@@ -1647,7 +1651,7 @@ function renderRestoreResults(games) {
     const launcherControlsHtml = isWindows
       ? `<span style="font-size: 11px; color: #3fb950; font-weight: 600;">Windows Destination</span>`
       : `<div style="display: inline-flex; align-items: center; gap: 4px;">
-            <label for="launcher-select-${idx}" style="font-size: 11px; color: #8b949e;">Launcher:</label>
+            <label for="launcher-select-${idx}" style="font-size: 11px; color: var(--text-muted);">Launcher:</label>
             <select id="launcher-select-${idx}" class="launcher-select" style="font-size: 11px; padding: 2px 24px 2px 8px;">
               <option value="auto" ${selectedLauncher === 'auto' ? 'selected' : ''}>Auto (Hydra → Heroic → Lutris)</option>
               <option value="hydra" ${selectedLauncher === 'hydra' ? 'selected' : ''}>Hydra Launcher</option>
@@ -1671,7 +1675,7 @@ function renderRestoreResults(games) {
               Notice: ${escapeHtml(game.conflict_notice || "Local save is newer than archive")}
             </div>
             <div style="display: inline-flex; align-items: center; gap: 6px;">
-              <label for="conflict-action-${idx}" style="font-size: 11px; color: #c9d1d9;">Action:</label>
+              <label for="conflict-action-${idx}" style="font-size: 11px; color: var(--text);">Action:</label>
               <select id="conflict-action-${idx}" class="launcher-select" style="font-size: 11px; padding: 2px 20px 2px 6px;">
                 <option value="skip" selected>Skip (Keep Newer Local)</option>
                 <option value="backup_local">Backup Local and Overwrite</option>
@@ -1690,7 +1694,7 @@ function renderRestoreResults(games) {
       ${iconHtml}
       <div class="game-info">
         <div class="game-title-row" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span style="font-weight: 600; font-size: 14px; color: #f0f6fc;">${escapeHtml(game.game_name)}</span>
+          <span style="font-weight: 600; font-size: 14px; color: var(--text-strong);">${escapeHtml(game.game_name)}</span>
           ${game.appid ? `<span class="appid-badge">Steam AppID: ${game.appid}</span>` : ""}
           ${protonBadgeHtml}
           ${hasConflict ? `<span class="badge" style="background: #d29922; color: #0d1117; font-weight: bold; border-color: #d29922; font-size: 10px;">Local Save is Newer</span>` : ""}
@@ -1700,13 +1704,13 @@ function renderRestoreResults(games) {
         <div class="game-meta" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px;">
           <div>
             <span class="game-tag">${escapeHtml(game.storage_type || game.save_type)}</span>
-            <span style="font-size: 11px; color: #8b949e;">${game.file_count || 0} files (${formatBytes(game.size_bytes || 0)})</span>
+            <span style="font-size: 11px; color: var(--text-muted);">${game.file_count || 0} files (${formatBytes(game.size_bytes || 0)})</span>
           </div>
           ${launcherControlsHtml}
         </div>
 
         <div class="restore-target-row" style="margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-          <span style="font-size: 11px; color: #8b949e; white-space: nowrap;">Restore To:</span>
+          <span style="font-size: 11px; color: var(--text-muted); white-space: nowrap;">Restore To:</span>
           <input type="text" id="restore-target-${idx}" class="restore-target-path" value="${escapeHtml(game.suggested_linux_path || "")}" placeholder="${placeholderText}">
           <button id="btn-browse-target-${idx}" class="btn-subtle btn-mini" type="button" style="font-size: 11px; padding: 2px 8px;">${browseBtnText}</button>
           ${isUninit ? `<button id="btn-seed-target-${idx}" class="btn-subtle btn-mini" type="button" style="font-size: 11px; padding: 2px 8px; color: #f2cc60; border-color: #d29922;" title="Select and pre-create Wine prefix on restore">Pre-Seed</button>` : ""}
@@ -1991,11 +1995,11 @@ if (btnStartRestore) {
         reportCard.classList.remove("hidden");
         if (failCount === 0) {
           reportCard.className = "alert alert-info";
-          reportCard.style.borderLeftColor = "#2ea043";
+          reportCard.style.borderLeftColor = "var(--accent)";
           reportCard.innerHTML = `
             <div>
-              <div style="font-weight: 600; color: #2ea043;">Restoration Succeeded!</div>
-              <div style="font-size: 12px; color: #c9d1d9; margin-top: 2px;">All ${successCount} selected game saves restored. File timestamps touched for Steam Cloud protection.</div>
+              <div style="font-weight: 600; color: var(--accent);">Restoration Succeeded!</div>
+              <div style="font-size: 12px; color: var(--text); margin-top: 2px;">All ${successCount} selected game saves restored. File timestamps touched for Steam Cloud protection.</div>
             </div>
           `;
         } else {
@@ -2003,7 +2007,7 @@ if (btnStartRestore) {
           reportCard.innerHTML = `
             <div>
               <div style="font-weight: 600;">Restoration Complete with Warnings</div>
-              <div style="font-size: 12px; color: #c9d1d9; margin-top: 2px;">${successCount} restored, ${failCount} failed. Review the operation log below for details.</div>
+              <div style="font-size: 12px; color: var(--text); margin-top: 2px;">${successCount} restored, ${failCount} failed. Review the operation log below for details.</div>
             </div>
           `;
         }
@@ -2102,9 +2106,29 @@ async function initTelemetryUI() {
 let activeUpdateInfo = null;
 let updateProgressInterval = null;
 
+async function applySystemTheme() {
+  try {
+    const res = await fetch("/api/theme", { cache: "no-store" });
+    if (!res.ok) return;
+    const theme = await res.json();
+    const root = document.documentElement;
+    if (theme.scheme === "light") {
+      root.setAttribute("data-theme", "light");
+    } else {
+      root.setAttribute("data-theme", "dark");
+    }
+    if (theme.accent) root.style.setProperty("--accent", theme.accent);
+    if (theme.accent_strong) root.style.setProperty("--accent-strong", theme.accent_strong);
+    if (theme.accent_soft) root.style.setProperty("--accent-soft", theme.accent_soft);
+    if (theme.accent_glow) root.style.setProperty("--accent-glow", theme.accent_glow);
+    if (theme.on_accent) root.style.setProperty("--on-accent", theme.on_accent);
+  } catch (e) {}
+}
+
 async function checkForUpdates(manualTrigger = false) {
   const updateAvailableBtn = document.getElementById("btn-update-available");
   const updateVersionBadge = document.getElementById("update-badge-version");
+  const appVersionBadge = document.getElementById("app-version-badge");
 
   if (manualTrigger) {
     log("Checking GitHub for application updates...");
@@ -2113,6 +2137,10 @@ async function checkForUpdates(manualTrigger = false) {
   try {
     const response = await fetch(`/api/update/check?force=${manualTrigger ? "true" : "false"}`);
     const data = await response.json();
+
+    if (appVersionBadge && data.current_version) {
+      appVersionBadge.textContent = `v${data.current_version}`;
+    }
 
     if (data.error) {
       if (manualTrigger) {
@@ -2159,6 +2187,7 @@ function showUpdateModal() {
   const badge = document.getElementById("update-modal-badge");
   const title = document.getElementById("update-modal-title");
   const notes = document.getElementById("update-modal-notes");
+  const managedNote = document.getElementById("update-managed-note");
   const errorText = document.getElementById("update-error-text");
   const progressBox = document.getElementById("update-progress-container");
   const installBtn = document.getElementById("btn-update-install");
@@ -2176,10 +2205,29 @@ function showUpdateModal() {
 
   if (progressBox) progressBox.classList.add("hidden");
   if (restartBtn) restartBtn.classList.add("hidden");
-  if (installBtn) {
-    installBtn.classList.remove("hidden");
-    installBtn.disabled = false;
-    installBtn.textContent = "Install Update";
+
+  if (activeUpdateInfo.system_managed) {
+    const mgr = activeUpdateInfo.managed_by || "your system package manager";
+    if (managedNote) {
+      managedNote.textContent = mgr === "pacman"
+        ? "This copy of Checkpoint is managed by pacman. Run system updates (sudo pacman -Syu or Doors Settings -> Updates) to upgrade it."
+        : `This copy of Checkpoint is managed by ${mgr}. Update it through your system package manager instead of self-updating.`;
+      managedNote.classList.remove("hidden");
+    }
+    if (installBtn) {
+      installBtn.classList.add("hidden");
+      installBtn.disabled = true;
+    }
+  } else {
+    if (managedNote) {
+      managedNote.textContent = "";
+      managedNote.classList.add("hidden");
+    }
+    if (installBtn) {
+      installBtn.classList.remove("hidden");
+      installBtn.disabled = false;
+      installBtn.textContent = "Install Update";
+    }
   }
   if (dismissBtn) dismissBtn.disabled = false;
 
@@ -2303,6 +2351,7 @@ function initUpdaterUI() {
 }
 
 document.getElementById("btn-refresh").addEventListener("click", () => {
+  applySystemTheme();
   loadSystemStatus();
   loadAppConfig();
   autoDetectUsbDrives();
@@ -2314,11 +2363,19 @@ document.getElementById("btn-refresh").addEventListener("click", () => {
 });
 
 window.addEventListener("focus", () => {
+  applySystemTheme();
   autoDetectUsbDrives();
   loadFoundVaults();
 });
 
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    applySystemTheme();
+  }
+});
+
 // Initial boot
+applySystemTheme();
 setAppMode("backup");
 loadSystemStatus();
 loadAppConfig();

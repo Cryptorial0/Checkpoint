@@ -12,13 +12,21 @@
   <div class="container">
     <header>
       <div class="brand">
-        <img src="icon.svg" class="app-logo" alt="Checkpoint Logo" width="28" height="28">
+        <svg class="app-logo" viewBox="0 0 512 512" width="28" height="28" aria-label="Checkpoint Logo" role="img">
+          <defs>
+            <mask id="brand-check-cutout">
+              <rect width="512" height="512" fill="white" />
+              <path d="M 195 235 L 235 275 L 315 185" fill="none" stroke="black" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+            </mask>
+          </defs>
+          <path d="M 256 460 C 248 450, 120 286, 120 188 C 120 112, 180 52, 256 52 C 332 52, 392 112, 392 188 C 392 286, 264 450, 256 460 Z" fill="currentColor" mask="url(#brand-check-cutout)" />
+        </svg>
         <h1>Checkpoint</h1>
-        <span class="badge" id="app-version-badge" style="background-color: #2ea043; color: #0d1117; font-weight: bold; border-color: #2ea043;">v1.2.4</span>
-        <span class="badge" id="os-badge" style="background-color: #1f6feb; color: #ffffff;">Linux</span>
+        <span class="badge badge-accent" id="app-version-badge">v1.2.4</span>
+        <span class="badge" id="os-badge">Linux</span>
       </div>
       <div style="display: flex; align-items: center; gap: 10px;">
-        <button id="btn-update-available" class="btn-subtle hidden" style="font-size: 12px; border-color: #2ea043; color: #2ea043; font-weight: 600;" type="button">Update Available (<span id="update-badge-version">v1.2.4</span>)</button>
+        <button id="btn-update-available" class="btn-subtle hidden" style="font-size: 12px; border-color: var(--accent); color: var(--accent); font-weight: 600;" type="button">Update Available (<span id="update-badge-version">v1.2.4</span>)</button>
         <div class="mode-toggle-group" id="mode-switcher">
           <button id="btn-mode-backup" class="mode-btn active" type="button">Backup Saves</button>
           <button id="btn-mode-restore" class="mode-btn" type="button">Restore Saves</button>
@@ -43,8 +51,8 @@
         <!-- Drag & Drop Zone -->
         <div id="vault-drop-zone" class="drop-zone">
           <svg class="drop-zone-icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
-          <div style="font-size: 13px; font-weight: 600; color: #f0f6fc;">Drag & drop Checkpoint vault archive (.zip) here</div>
-          <div style="font-size: 11px; color: #8b949e; margin-top: 4px;">or click below to browse</div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-strong);">Drag & drop Checkpoint vault archive (.zip) here</div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">or click below to browse</div>
         </div>
 
         <div class="input-row">
@@ -66,13 +74,13 @@
         </div>
 
         <!-- Vault Manifest Summary Card -->
-        <div id="vault-summary-card" class="alert alert-info hidden" style="margin-top: 14px; border-left: 4px solid #00d2aa;">
+        <div id="vault-summary-card" class="alert alert-info hidden" style="margin-top: 14px; border-left: 4px solid var(--accent);">
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
             <div>
-              <span style="font-weight: 600; font-size: 13px; color: #f0f6fc;" id="vault-summary-title">Vault Loaded</span>
-              <span style="font-size: 12px; color: #8b949e; display: block; margin-top: 2px;" id="vault-summary-details">Manifest details.</span>
+              <span style="font-weight: 600; font-size: 13px; color: var(--text-strong);" id="vault-summary-title">Vault Loaded</span>
+              <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px;" id="vault-summary-details">Manifest details.</span>
             </div>
-            <div id="vault-summary-stats" style="text-align: right; font-size: 12px; color: #00d2aa; font-weight: 600;"></div>
+            <div id="vault-summary-stats" style="text-align: right; font-size: 12px; color: var(--accent); font-weight: 600;"></div>
           </div>
         </div>
       </div>
@@ -85,13 +93,13 @@
         <div id="restore-toolbar" style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px; margin-bottom: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-weight: 600; font-size: 14px; color: #f0f6fc;">Vault Titles</span>
+              <span style="font-weight: 600; font-size: 14px; color: var(--text-strong);">Vault Titles</span>
               <button id="btn-restore-select-detected" class="btn-subtle" style="font-size: 11px; padding: 3px 8px;" type="button">Select Detected Only</button>
-              <button id="btn-restore-select-all" class="btn-subtle" style="font-size: 11px; padding: 3px 8px; color: #58a6ff; border-color: #388bfd;" type="button">Select All (Auto-Seed Prefixes)</button>
+              <button id="btn-restore-select-all" class="btn-subtle" style="font-size: 11px; padding: 3px 8px; color: var(--accent); border-color: var(--accent);" type="button">Select All (Auto-Seed Prefixes)</button>
               <button id="btn-restore-deselect-all" class="btn-subtle" style="font-size: 11px; padding: 3px 8px;" type="button">Deselect All</button>
             </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;" id="target-launcher-container">
-              <label for="global-launcher-select" style="font-size: 12px; color: #8b949e; white-space: nowrap;">Target Launcher (All Titles):</label>
+              <label for="global-launcher-select" style="font-size: 12px; color: var(--text-muted); white-space: nowrap;">Target Launcher (All Titles):</label>
               <select id="global-launcher-select" class="launcher-select">
                 <option value="auto">Auto (Hydra -> Heroic -> Lutris)</option>
                 <option value="hydra">Hydra Launcher (SteamID Prefixes)</option>
@@ -104,11 +112,11 @@
 
           <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
             <div style="position: relative; flex: 1;">
-              <input type="text" id="restore-search-input" placeholder="Search by game name, AppID, type, or destination path..." style="width: 100%; box-sizing: border-box; padding: 6px 30px 6px 32px; border-radius: 6px; background-color: #0d1117; border: 1px solid #30363d; color: #f0f6fc; font-size: 12px;">
-              <svg style="position: absolute; left: 10px; top: 7px; width: 14px; height: 14px; fill: #8b949e; pointer-events: none;" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 1-8.998 0A4.499 4.499 0 0 1 11.5 7zm-.82 4.74a6 6 0 1 0-1.06 1.06l3.04 3.04a.75.75 0 1 0 1.06-1.06l-3.04-3.04z"></path></svg>
-              <button id="btn-restore-clear-search" class="hidden" style="position: absolute; right: 8px; top: 4px; background: none; border: none; color: #8b949e; cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;" type="button" title="Clear search">×</button>
+              <input type="text" id="restore-search-input" placeholder="Search by game name, AppID, type, or destination path..." style="width: 100%; box-sizing: border-box; padding: 6px 30px 6px 32px; border-radius: 6px; background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong); font-size: 12px;">
+              <svg style="position: absolute; left: 10px; top: 7px; width: 14px; height: 14px; fill: var(--text-muted); pointer-events: none;" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 1-8.998 0A4.499 4.499 0 0 1 11.5 7zm-.82 4.74a6 6 0 1 0-1.06 1.06l3.04 3.04a.75.75 0 1 0 1.06-1.06l-3.04-3.04z"></path></svg>
+              <button id="btn-restore-clear-search" class="hidden" style="position: absolute; right: 8px; top: 4px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;" type="button" title="Clear search">×</button>
             </div>
-            <div id="restore-search-count" style="font-size: 12px; color: #8b949e; white-space: nowrap;" class="hidden"></div>
+            <div id="restore-search-count" style="font-size: 12px; color: var(--text-muted); white-space: nowrap;" class="hidden"></div>
           </div>
         </div>
 
@@ -125,7 +133,7 @@
 
         <div class="backup-actions">
           <!-- Real-Time Progress Bar (Restore) -->
-          <div id="restore-progress-container" class="progress-box hidden" style="margin-top: 14px; margin-bottom: 14px; border-left-color: #00d2aa;">
+          <div id="restore-progress-container" class="progress-box hidden" style="margin-top: 14px; margin-bottom: 14px; border-left-color: var(--accent);">
             <div class="progress-header">
               <div style="display: flex; align-items: center;">
                 <span id="restore-spinner" class="spinner spinner-teal"></span>
@@ -139,10 +147,10 @@
             <div id="restore-progress-detail" class="progress-detail-text"></div>
           </div>
 
-          <div id="restore-report-card" class="alert alert-info hidden" style="margin-bottom: 14px; border-left: 4px solid #2ea043;"></div>
+          <div id="restore-report-card" class="alert alert-info hidden" style="margin-bottom: 14px; border-left: 4px solid var(--accent);"></div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-            <label style="font-size: 12px; color: #8b949e; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+            <label style="font-size: 12px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 6px;">
               <input type="checkbox" id="chk-telemetry-share-restore"> Share anonymous prefix detection report
             </label>
           </div>
@@ -194,19 +202,19 @@
         <div id="scan-toolbar" class="scan-toolbar hidden" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px; margin-bottom: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-weight: 600; font-size: 14px; color: #f0f6fc;">Detected Titles</span>
+              <span style="font-weight: 600; font-size: 14px; color: var(--text-strong);">Detected Titles</span>
               <button id="btn-select-all" class="btn-subtle" style="font-size: 11px; padding: 3px 8px;" type="button">Select All</button>
               <button id="btn-deselect-all" class="btn-subtle" style="font-size: 11px; padding: 3px 8px;" type="button">Deselect All</button>
-              <label style="font-size: 12px; color: #8b949e; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
+              <label style="font-size: 12px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
                 <input type="checkbox" id="chk-skip-steam-cloud"> Skip Steam Cloud games
               </label>
-              <label style="font-size: 12px; color: #8b949e; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
+              <label style="font-size: 12px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
                 <input type="checkbox" id="chk-skip-user-settings"> Skip user settings & client configs
               </label>
-              <label style="font-size: 12px; color: #8b949e; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
+              <label style="font-size: 12px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px;">
                 <input type="checkbox" id="chk-telemetry-share"> Share anonymous detection report
               </label>
-              <label style="font-size: 12px; color: #58a6ff; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px; font-weight: 500;" title="Keeps all named manual saves and latest 5 quicksaves for Baldur's Gate 3, Starfield, Cyberpunk 2077, shrinking gigabytes of bloat">
+              <label style="font-size: 12px; color: var(--accent); cursor: pointer; display: flex; align-items: center; gap: 4px; margin-left: 6px; font-weight: 500;" title="Keeps all named manual saves and latest 5 quicksaves for Baldur's Gate 3, Starfield, Cyberpunk 2077, shrinking gigabytes of bloat">
                 <input type="checkbox" id="chk-optimize-rpg" checked> Smart RPG Optimizer
               </label>
             </div>
@@ -217,11 +225,11 @@
           </div>
           <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
             <div style="position: relative; flex: 1;">
-              <input type="text" id="game-search-input" placeholder="Search detected titles by name, AppID, type, or path..." style="width: 100%; box-sizing: border-box; padding: 6px 30px 6px 32px; border-radius: 6px; background-color: #0d1117; border: 1px solid #30363d; color: #f0f6fc; font-size: 12px;">
-              <svg style="position: absolute; left: 10px; top: 7px; width: 14px; height: 14px; fill: #8b949e; pointer-events: none;" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 1-8.998 0A4.499 4.499 0 0 1 11.5 7zm-.82 4.74a6 6 0 1 0-1.06 1.06l3.04 3.04a.75.75 0 1 0 1.06-1.06l-3.04-3.04z"></path></svg>
-              <button id="btn-clear-search" class="hidden" style="position: absolute; right: 8px; top: 4px; background: none; border: none; color: #8b949e; cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;" type="button" title="Clear search">×</button>
+              <input type="text" id="game-search-input" placeholder="Search detected titles by name, AppID, type, or path..." style="width: 100%; box-sizing: border-box; padding: 6px 30px 6px 32px; border-radius: 6px; background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong); font-size: 12px;">
+              <svg style="position: absolute; left: 10px; top: 7px; width: 14px; height: 14px; fill: var(--text-muted); pointer-events: none;" viewBox="0 0 16 16"><path d="M11.5 7a4.499 4.499 0 1 1-8.998 0A4.499 4.499 0 0 1 11.5 7zm-.82 4.74a6 6 0 1 0-1.06 1.06l3.04 3.04a.75.75 0 1 0 1.06-1.06l-3.04-3.04z"></path></svg>
+              <button id="btn-clear-search" class="hidden" style="position: absolute; right: 8px; top: 4px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px;" type="button" title="Clear search">×</button>
             </div>
-            <div id="search-count" style="font-size: 12px; color: #8b949e; white-space: nowrap;" class="hidden"></div>
+            <div id="search-count" style="font-size: 12px; color: var(--text-muted); white-space: nowrap;" class="hidden"></div>
           </div>
         </div>
 
@@ -230,14 +238,14 @@
         </div>
 
         <!-- Space Requirement Summary -->
-        <div id="space-summary-card" class="alert alert-info hidden" style="margin-top: 14px; margin-bottom: 14px; border-left: 4px solid #58a6ff;">
+        <div id="space-summary-card" class="alert alert-info hidden" style="margin-top: 14px; margin-bottom: 14px; border-left: 4px solid var(--accent);">
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
             <div>
-              <span style="font-weight: 600; font-size: 13px; color: #f0f6fc;">Required Backup Space:</span>
-              <span style="font-size: 13px; color: #58a6ff; font-weight: 700; margin-left: 6px;" id="space-req-amount">0 MB</span>
-              <span style="font-size: 12px; color: #8b949e; display: block; margin-top: 2px;" id="space-req-detail">Calculated for selected titles.</span>
+              <span style="font-weight: 600; font-size: 13px; color: var(--text-strong);">Required Backup Space:</span>
+              <span style="font-size: 13px; color: var(--accent); font-weight: 700; margin-left: 6px;" id="space-req-amount">0 MB</span>
+              <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px;" id="space-req-detail">Calculated for selected titles.</span>
             </div>
-            <div id="space-target-summary" style="text-align: right; font-size: 12px; color: #c9d1d9;"></div>
+            <div id="space-target-summary" style="text-align: right; font-size: 12px; color: var(--text);"></div>
           </div>
         </div>
 
@@ -256,21 +264,21 @@
               <button id="btn-browse-dest" class="btn-subtle" type="button">Browse...</button>
               <button id="btn-eject-usb" class="btn-subtle hidden" type="button">Safely Eject USB</button>
             </div>
-            <div id="usb-detect-badge" class="hidden" style="margin-top: 6px; font-size: 12px; color: #58a6ff; font-weight: 500;"></div>
+            <div id="usb-detect-badge" class="hidden" style="margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 500;"></div>
             <div id="disk-space-badge" class="hidden" style="margin-top: 6px; font-size: 12px; font-weight: 500;"></div>
           </div>
           
           <!-- Dedicated Backup Progress Bar -->
-          <div id="backup-progress-container" class="progress-box hidden" style="margin-top: 14px; margin-bottom: 14px; border-left-color: #1f6feb;">
+          <div id="backup-progress-container" class="progress-box hidden" style="margin-top: 14px; margin-bottom: 14px; border-left-color: var(--accent);">
             <div class="progress-header">
               <div style="display: flex; align-items: center;">
                 <span id="backup-spinner" class="spinner spinner-teal"></span>
                 <span id="backup-progress-status" class="progress-status-text">Creating backup...</span>
               </div>
-              <span id="backup-progress-percent" class="progress-percent-text" style="color: #58a6ff;">0%</span>
+              <span id="backup-progress-percent" class="progress-percent-text" style="color: var(--accent);">0%</span>
             </div>
             <div class="progress-track">
-              <div id="backup-progress-bar-fill" class="progress-fill" style="background: linear-gradient(90deg, #1f6feb, #58a6ff);"></div>
+              <div id="backup-progress-bar-fill" class="progress-fill"></div>
             </div>
             <div id="backup-progress-detail" class="progress-detail-text"></div>
           </div>
@@ -293,29 +301,31 @@
 
   <!-- Application Update Modal -->
   <div id="update-modal" class="modal-backdrop hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; z-index: 9999;">
-    <div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; max-width: 520px; width: 90%; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);">
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; max-width: 520px; width: 90%; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,0.6);">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-        <h3 style="margin: 0; font-size: 16px; color: #f0f6fc;">Checkpoint Software Update</h3>
-        <span id="update-modal-badge" class="badge" style="background: #2ea043; color: #0d1117; font-weight: bold;">v1.1.2</span>
+        <h3 style="margin: 0; font-size: 16px; color: var(--text-strong);">Checkpoint Software Update</h3>
+        <span id="update-modal-badge" class="badge badge-accent">v1.2.4</span>
       </div>
 
-      <div style="font-size: 13px; color: #8b949e; line-height: 1.5; margin-bottom: 12px;">
+      <div style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
         A new version of Checkpoint is available from GitHub Releases.
       </div>
 
-      <div style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 12px; margin-bottom: 16px; max-height: 180px; overflow-y: auto;">
-        <div style="font-size: 12px; font-weight: 600; color: #c9d1d9; margin-bottom: 6px;" id="update-modal-title">Release Notes</div>
-        <pre id="update-modal-notes" style="font-size: 12px; color: #8b949e; white-space: pre-wrap; margin: 0; font-family: inherit; line-height: 1.4;">Checking release notes...</pre>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 16px; max-height: 180px; overflow-y: auto;">
+        <div style="font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px;" id="update-modal-title">Release Notes</div>
+        <pre id="update-modal-notes" style="font-size: 12px; color: var(--text-muted); white-space: pre-wrap; margin: 0; font-family: inherit; line-height: 1.4;">Checking release notes...</pre>
       </div>
+
+      <div id="update-managed-note" class="alert alert-info hidden" style="margin-bottom: 14px; font-size: 12px; border-left: 4px solid var(--accent);"></div>
 
       <!-- Update Download Progress Bar -->
       <div id="update-progress-container" class="hidden" style="margin-bottom: 16px;">
         <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
-          <span id="update-progress-status" style="color: #c9d1d9;">Downloading update...</span>
-          <span id="update-progress-percent" style="color: #2ea043; font-weight: 600;">0%</span>
+          <span id="update-progress-status" style="color: var(--text);">Downloading update...</span>
+          <span id="update-progress-percent" style="color: var(--accent); font-weight: 600;">0%</span>
         </div>
-        <div class="progress-track" style="background: #21262d; border-radius: 4px; height: 8px; overflow: hidden;">
-          <div id="update-progress-bar" style="width: 0%; height: 100%; background: #2ea043; transition: width 0.2s;"></div>
+        <div class="progress-track">
+          <div id="update-progress-bar" style="width: 0%; height: 100%; background: var(--accent); transition: width 0.2s;"></div>
         </div>
       </div>
 
@@ -324,22 +334,22 @@
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button id="btn-update-dismiss" class="btn-subtle" style="font-size: 12px; padding: 6px 14px;" type="button">Close</button>
         <button id="btn-update-install" class="btn-primary" style="font-size: 12px; padding: 6px 16px;" type="button">Install Update</button>
-        <button id="btn-update-restart" class="btn-primary hidden" style="font-size: 12px; padding: 6px 16px; background: #238636;" type="button">Restart Checkpoint</button>
+        <button id="btn-update-restart" class="btn-primary hidden" style="font-size: 12px; padding: 6px 16px;" type="button">Restart Checkpoint</button>
       </div>
     </div>
   </div>
 
   <!-- Anonymous Telemetry Opt-In Modal -->
   <div id="telemetry-modal" class="modal-backdrop hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center; z-index: 9999;">
-    <div style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; max-width: 480px; width: 90%; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; max-width: 480px; width: 90%; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-        <svg style="width: 20px; height: 20px; fill: #2ea043;" viewBox="0 0 16 16"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.78 6.97l-4.25 4.25a.75.75 0 01-1.06 0L4.22 8.97a.75.75 0 011.06-1.06l1.72 1.72 3.72-3.72a.75.75 0 011.06 1.06z"/></svg>
-        <h3 style="margin: 0; font-size: 16px; color: #f0f6fc;">Help Improve Checkpoint</h3>
+        <svg style="width: 20px; height: 20px; fill: var(--accent);" viewBox="0 0 16 16"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.78 6.97l-4.25 4.25a.75.75 0 01-1.06 0L4.22 8.97a.75.75 0 011.06-1.06l1.72 1.72 3.72-3.72a.75.75 0 011.06 1.06z"/></svg>
+        <h3 style="margin: 0; font-size: 16px; color: var(--text-strong);">Help Improve Checkpoint</h3>
       </div>
-      <p style="font-size: 13px; color: #c9d1d9; line-height: 1.5; margin-bottom: 10px;">
+      <p style="font-size: 13px; color: var(--text); line-height: 1.5; margin-bottom: 10px;">
         Would you like to help improve game and Linux prefix detection? Anonymous detection and compatibility reports can be shared with <code>reports.cryptori.al</code> to map unknown game saves and verify launcher prefixes (Hydra, Heroic, Lutris, Steam Proton).
       </p>
-      <div style="background: #0d1117; border-left: 3px solid #2ea043; padding: 10px; border-radius: 4px; font-size: 12px; color: #8b949e; line-height: 1.4; margin-bottom: 16px;">
+      <div style="background: var(--bg); border-left: 3px solid var(--accent); padding: 10px; border-radius: 4px; font-size: 12px; color: var(--text-muted); line-height: 1.4; margin-bottom: 16px;">
         <strong>Strict Privacy:</strong> Personal usernames, machine identifiers, and save file contents are never read, bundled, or transmitted.
       </div>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">

@@ -113,3 +113,14 @@ func TestGetRestartExecutable(t *testing.T) {
 		t.Errorf("Expected non-empty nativeTarget path")
 	}
 }
+
+func TestDetectPackageManagerUserPath(t *testing.T) {
+	t.Setenv("APPIMAGE", "")
+	tmpBin := filepath.Join(t.TempDir(), "checkpoint")
+	if err := os.WriteFile(tmpBin, []byte("bin"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if mgr := detectPackageManager(tmpBin); mgr != "" {
+		t.Fatalf("expected user-writable temp path not to be system managed, got %q", mgr)
+	}
+}

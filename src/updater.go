@@ -50,6 +50,8 @@ type UpdateInfo struct {
 	DownloadURL     string `json:"download_url"`
 	AssetSize       int64  `json:"asset_size"`
 	PublishedDate   string `json:"published_date"`
+	SystemManaged   bool   `json:"system_managed,omitempty"`
+	ManagedBy       string `json:"managed_by,omitempty"`
 }
 
 type updateCache struct {
@@ -97,6 +99,46 @@ func parseVersionSegments(v string) []int {
 		}
 	}
 	return segments
+}
+
+func detectPackageManager(execPath string) string {
+	if runtime.GOOS != "linux" || execPath == "" {
+		return ""
+	}
+	if isAppImg, _ := isRunningAsAppImage(); isAppImg {
+		return ""
+	}
+	if strings.HasPrefix(execPath, "/usr/") || strings.HasPrefix(execPath, "/opt/") {
+		if cmd := exec.Command("pacman", "-Qoq", execPath); cmd.Run() == nil {
+			return "pacman"
+		}
+		if cmd := exec.Command("dpkg", "-S", execPath); cmd.Run() == nil {
+			return "apt/dpkg"
+		}
+		if cmd := exec.Command("rpm", "-qf", execPath); cmd.Run() == nil {
+			return "rpm"
+		}
+		execDir := filepath.Dir(execPath)
+		probe, err := os.CreateTemp(execDir, ".checkpoint_perm_probe_*")
+		if err != nil {
+			return "system"
+		}
+		probeName := probe.Name()
+		_ = probe.Close()
+		_ = os.Remove(probeName)
+	}
+	return ""
+}
+
+func currentExecutableResolved() (string, error) {
+	execPath, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
+	if resolved, err := filepath.EvalSymlinks(execPath); err == nil {
+		return resolved, nil
+	}
+	return execPath, nil
 }
 
 func isRunningAsAppImage() (bool, string) {
@@ -224,6 +266,11 @@ func CheckForUpdates(force bool) (*UpdateInfo, error) {
 		}
 	}
 
+	var managedBy string
+	if execPath, execErr := currentExecutableResolved(); execErr == nil {
+		managedBy = detectPackageManager(execPath)
+	}
+
 	info := &UpdateInfo{
 		CurrentVersion:  AppVersion,
 		LatestVersion:   tagVersion,
@@ -233,6 +280,8 @@ func CheckForUpdates(force bool) (*UpdateInfo, error) {
 		DownloadURL:     downloadURL,
 		AssetSize:       assetSize,
 		PublishedDate:   release.PublishedAt.Format("2006-01-02"),
+		SystemManaged:   managedBy != "",
+		ManagedBy:       managedBy,
 	}
 
 	updateCheckerCache.cachedInfo = info
@@ -289,6 +338,14 @@ func ApplyUpdate(downloadURL string, progressCallback func(percent float64, mess
 	// Guard against read-only squashfs mount paths if APPIMAGE was missing
 	if runtime.GOOS == "linux" && (strings.Contains(currentExec, "/.mount_") || strings.HasPrefix(currentExec, "/tmp/.mount_")) {
 		return errors.New("cannot write update into read-only AppImage mount path; please download the latest release")
+	}
+
+	// Guard against self-updating a package-manager-owned system binary (/usr/bin/checkpoint)
+	if mgr := detectPackageManager(currentExec); mgr != "" {
+		if mgr == "pacman" {
+			return fmt.Errorf("this copy of Checkpoint (%s) is managed by pacman; update it via system updates (sudo pacman -Syu or Doors Settings -> Updates)", currentExec)
+		}
+		return fmt.Errorf("this copy of Checkpoint (%s) is managed by %s; update it through your system package manager", currentExec, mgr)
 	}
 
 	execDir := filepath.Dir(currentExec)
