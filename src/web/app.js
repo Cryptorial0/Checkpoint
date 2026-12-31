@@ -23,18 +23,28 @@ window.addEventListener("focus", () => {
   document.title = originalTitle;
 });
 
-// Sound alerts
-const notifyAudio = new Audio("notify.ogg");
-const completeAudio = new Audio("complete.ogg");
+// Sound alerts (lazy-loaded so startup never initializes GStreamer unnecessarily)
+let notifyAudio = null;
+let completeAudio = null;
 
 function playWin7Notify() {
-  notifyAudio.currentTime = 0;
-  notifyAudio.play().catch(() => {});
+  try {
+    if (!notifyAudio) {
+      notifyAudio = new Audio("notify.ogg");
+    }
+    notifyAudio.currentTime = 0;
+    notifyAudio.play().catch(() => {});
+  } catch (e) {}
 }
 
 function playWin7Tada() {
-  completeAudio.currentTime = 0;
-  completeAudio.play().catch(() => {});
+  try {
+    if (!completeAudio) {
+      completeAudio = new Audio("complete.ogg");
+    }
+    completeAudio.currentTime = 0;
+    completeAudio.play().catch(() => {});
+  } catch (e) {}
 }
 
 function log(msg) {
